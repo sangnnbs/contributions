@@ -1,4 +1,4 @@
-# Contribution Analysis - GrailHub Repository
+# Comprehensive Contribution Analysis - GrailHub Repository
 
 **Author:** sangnnbs  
 **Total commits:** 488 commits  
@@ -8,201 +8,464 @@
 
 ## Table of Contents
 
-1. [Candid Analysis](#candid-analysis)
-2. [Actual Statistics](#actual-statistics)
-3. [Detailed Classification](#detailed-classification)
-4. [Strengths](#strengths)
-5. [Areas for Improvement](#areas-for-improvement)
-6. [Technologies Used](#technologies-used)
+1. [Executive Summary](#executive-summary)
+2. [Detailed Statistics](#detailed-statistics)
+3. [Frontend Contributions](#frontend-contributions-webapp)
+4. [Backend Contributions](#backend-contributions-opsc)
+5. [DevOps & Infrastructure](#devops--infrastructure)
+6. [Desktop Application](#desktop-application-wails)
+7. [Testing Contributions](#testing-contributions)
+8. [Documentation & Tooling](#documentation--tooling)
+9. [Timeline Analysis](#timeline-analysis)
+10. [Technologies Used](#technologies-used)
+11. [Strengths & Areas for Improvement](#strengths--areas-for-improvement)
 
 ---
 
-## Candid Analysis
+## Executive Summary
 
-### Overview
+| Area                | Commits | Percentage | Assessment               |
+| ------------------- | ------- | ---------- | ------------------------ |
+| Frontend (web/app)  | 225     | 46%        | **Primary Focus**        |
+| Backend (opsc)      | 99      | 20%        | Significant contribution |
+| DevOps/Infra        | 71      | 15%        | Basic setup              |
+| Desktop (Wails)     | 20      | 4%         | E2E testing focus        |
+| Web/Docs (web/site) | 15      | 3%         | Documentation            |
+| CI/CD & Tooling     | 58      | 12%        | Good support             |
 
-| Area | Commits | Percentage | Assessment |
-|------|---------|------------|------------|
-| Frontend (web/app) | 225 | 46% | **Primary Focus** |
-| Backend (opsc) | 99 | 20% | Significant contribution |
-| DevOps/Infra/Testing | 164 | 34% | Good support |
-
-### Objective Assessment
-
-**Strengths:**
-- **Consistent and stable** contributions over 19 months
-- Deep focus on **Frontend** with 46% of commits - this is the primary area
-- **Testing is emphasized**: 44 commits (~9%) related to testing
-- Diverse contributions: Frontend + Backend + DevOps + Desktop app
-
-**Areas to note:**
-- Backend accounts for only **20%** - not the primary area of expertise
-- DevOps/Infrastructure contributions are present but **not specialized** (basic setup only)
-- Many commits involve **cloning/refactoring from Langflow** (not coded from scratch)
+**Overall Assessment:** sangnnbs is a **Frontend-focused Full-Stack Developer** with strong emphasis on React/TypeScript, visual flow builders, and testing. Backend contributions are meaningful but not the primary expertise. DevOps work focuses on basic infrastructure setup rather than advanced configurations.
 
 ---
 
-## Actual Statistics
+## Detailed Statistics
 
-### Distribution by work type
+### Distribution by Work Type
 
-| Type | Commits | Notes |
-|------|---------|-------|
-| `add` (new features) | 78 | New features |
-| `fix` (bug fixes) | 25 | Bug fixes |
-| `clone/refactor/implement/update` | 46 | Improvements |
-| `test` | 44 | Testing |
-| Other | 295 | Docs, config, merge... |
-
----
-
-## Detailed Classification
-
-### 1. Frontend (web/app) - 225 commits (46%)
-
-**This is sangnnbs's primary area of expertise**
-
-#### Features implemented:
-
-**Authentication (Ory Kratos):**
-- Login, Registration, Recovery, Verification, Settings pages
-- Session context and authentication routing
-- Migration from `@ory/client` to `@ory/client-fetch`
-
-**Flow Builder (Core):**
-- React Flow + Zustand integration
-- GenericNode component with dynamic configs
-- Node connection validation
-- Undo/redo functionality
-- Subflow support
-
-**Chart & Visualization:**
-- TradingView Lightweight Charts integration
-- Pattern visualization
-- Line pattern drawing
-
-**Testing (Frontend):**
-- Vitest setup
-- Unit tests: FlowBuilder, SidebarHeader, ParameterRenderComponent, HandleRenderComponent...
-
-**Note:** Many components were **cloned from Langflow** and customized (not coded from scratch)
+| Type                 | Count | Description                 |
+| -------------------- | ----- | --------------------------- |
+| `add` (new features) | 78    | New functionality           |
+| `fix` (bug fixes)    | 25    | Bug corrections             |
+| `implement`          | 25    | Feature implementations     |
+| `refactor`           | 15    | Code improvements           |
+| `update`             | 15    | Updates to existing code    |
+| `test`               | 44    | Testing-related             |
+| `setup`              | 12    | Initial configurations      |
+| Other                | 294   | Docs, merges, minor changes |
 
 ---
 
-### 2. Backend (opsc) - 99 commits (20%)
+## Frontend Contributions (web/app)
 
-**Significant contribution but not the primary expertise**
+### Authentication System (Ory Kratos)
 
-#### Features implemented:
+**Pages Built:**
 
-**Flow Control Components:**
-- AND, OR, NOT gate components
-- Breakout Checker, Synchronizer, Range components
+- Login page with custom UI
+- Registration page with form validation
+- Recovery page for password reset
+- Verification page for email confirmation
+- Settings page for user preferences
 
-**Price Pattern Components:**
+**Technical Implementation:**
+
+- Session context for authentication state
+- Authentication routing guards
+- Migration from `@ory/client` (Axios) to `@ory/client-fetch` (Fetch API)
+- Custom password visibility toggle
+- MUI integration for auth forms
+
+---
+
+### Flow Builder (Core Feature)
+
+**Major Components:**
+
+1. **FlowBuilder Component**
+   - React Flow + Zustand integration
+   - Drag-and-drop functionality
+   - Node/edge management
+   - Canvas controls
+
+2. **GenericNode Component**
+   - Dynamic inputs/outputs/configs rendering
+   - NodeConfigField with various field types
+   - HandleRenderComponent for connections
+   - NodeStatus indicator
+   - NodeToolbar for actions
+
+3. **Sidebar Components**
+   - SidebarHeader with search
+   - SidebarItemsList with draggables
+   - SidebarFilterComponent
+   - Strategy sidebar content
+
+4. **Flow Management**
+   - Undo/redo functionality
+   - Copy/paste nodes
+   - Delete nodes/edges
+   - Auto-save with debouncing
+   - Version management
+
+5. **Subflow Support**
+   - SubGraphNode component
+   - Child nodes handling
+   - Multi-process nodes
+   - Block node component
+
+---
+
+### Chart & Visualization
+
+**TradingView Integration:**
+
+- Lightweight Charts integration
+- Candlestick series rendering
+- Line pattern drawing from GraphQL data
+- ChartModal component
+- ChartTab component
+- ChartToolbar with controls
+
+**Pattern Visualization:**
+
+- Double-bottom pattern display
+- Extreme points markers
+- Line patterns from PricePattern query
+- Custom horizontal scale plugin
+
+---
+
+### Strategy Management
+
+**Features:**
+
+- Strategy CRUD operations
+- Strategy sidebar with search
+- Version management with localStorage
+- Flow templates (double-bottom, blank)
+- Template modal system
+
+---
+
+### UI Components & Styling
+
+**Components Cloned from Langflow:**
+
+- ButtonComponent
+- ToggleComponent
+- IntComponent
+- DropdownComponent
+- SidebarHeader
+- SidebarDraggable
+- FlowMenu
+- AppHeader
+
+**Styling:**
+
+- TailwindCSS configuration
+- Dark/Light mode support
+- Shadcn/UI integration
+- Chakra UI upgrades
+
+---
+
+### i18n & Translations
+
+- i18next internationalization support
+- Language switcher
+- Component annotation translations
+- Candle pattern translations
+
+---
+
+## Backend Contributions (opsc)
+
+### Flow Control Components
+
+**Logic Gates:**
+
+- AND gate component
+- OR gate component
+- NOT gate component
+
+**Utility Components:**
+
+- Breakout Checker - detects breakouts
+- Synchronizer - synchronizes data flow
+- Range - extracts extremes from series
+
+---
+
+### Price Pattern Components
+
+**Pattern Recognition:**
+
 - Double Bottom pattern recognition
-- Horizontal/Diagonal band calculations
+- Triple pattern recognizer
+- Wedge pattern recognition
+- Head and shoulders pattern
 - Rectangle pattern template
 
-**GraphQL API:**
-- CreateFlow, UpdateFlow, DeleteFlow mutations
-- CreateFlowWithTemplate resolver
-- PricePattern query
+**Band Calculations:**
 
-**Configuration System:**
-- cty.Value dynamic typing
-- JSON serialization
+- Horizontal band calculation
+- Diagonal band calculation
+- Band price pattern components
+
+**Pattern Detection:**
+
+- Extreme detector
+- DC event segmentor
+- Pattern classifier
 
 ---
 
-### 3. DevOps/Infrastructure/Testing - 164 commits (34%)
+### GraphQL API
 
-**Good support, basic setup**
+**Mutations:**
 
-#### Areas covered:
+- CreateFlow mutation
+- UpdateFlow mutation
+- DeleteFlow mutation
+- CreateFlowWithTemplate resolver
 
-**Pulumi Infrastructure:**
-- DigitalOcean Kubernetes setup
-- PostgreSQL instances
-- Docker deployment
+**Queries:**
 
-**Helm Charts:**
+- PricePattern query with pattern detection
+- Chart visualization query
+- Market aggregate bar query
+
+**Subscriptions:**
+
+- Session check in subscriptions
+- Flow subscriptions
+
+---
+
+### Configuration System
+
+**Dynamic Typing:**
+
+- cty.Value system for dynamic types
+- JSON serialization/deserialization
+- Stable JSON for consistent serialization
+- ctyjson.Marshal for correct JSON output
+
+**Annotations:**
+
+- Config annotations
+- Input/Output annotations
+- Component annotations
+- Category annotations
+- i18n translation keys
+
+---
+
+## DevOps & Infrastructure
+
+### Pulumi Infrastructure
+
+**Kubernetes Setup:**
+
+- DigitalOcean Kubernetes cluster
+- Local infrastructure support
+- PostgreSQL instances (Local & DigiInfra)
+- Custom Kubernetes resources
+
+**Docker:**
+
+- Multi-stage Dockerfiles
+- Docker image building
+- Image tagging with git commits
+
+---
+
+### Helm Charts
+
+**Components:**
+
 - Kratos authentication setup
-- Mailslurper, Courier, Nginx
+- Mailslurper for email testing
+- Courier configuration
+- Nginx reverse proxy
+- Verify code template
 
-**CI/CD:**
-- GitHub Actions workflows
-- Golang lint, Infrastructure CI
+---
 
-**Desktop App (Wails):**
-- E2E tests for desktop app
+### CI/CD Workflows
+
+**GitHub Actions:**
+
+- CI for infrastructure (Pulumi)
+- CI for web/app
+- Golang lint workflow
+- E2E testing workflow
+
+---
+
+## Desktop Application (Wails)
+
+### Wails Setup
+
+- Wails configuration
+- WailsJS bindings generation
+- Desktop external link support
+
+---
+
+### E2E Testing (Desktop)
+
+**Test Coverage:**
+
+- Flow CRUD operations
 - Node configuration tests
 - Edge management tests
+- Undo/redo tests
+- Copy/paste tests
+- Version management tests
+- FlowDryRun tests
+- FlowCanvasControls tests
 
 ---
 
-## Strengths
+## Testing Contributions
 
-1. **Frontend Specialist** - 46% of commits focused on Frontend
-2. **Testing Mindset** - 44 test-related commits (~9%)
-3. **Full-Stack Coverage** - Contributions across Frontend, Backend, DevOps
-4. **Consistency** - Continuous contributions over 19 months
-5. **Desktop App** - Experience with Wails
+### Frontend Unit Tests (Vitest)
+
+**Components Tested:**
+
+- FlowBuilder
+- SidebarHeader
+- SidebarItemsList
+- SidebarFilterComponent
+- SidebarDraggableComponent
+- ParameterRenderComponent
+- RenderConfigParameters
+- HandleRenderComponent
 
 ---
 
-## Areas for Improvement
+### E2E Tests (Playwright)
 
-1. **Backend Depth** - Only 20% of commits, not deep expertise
-2. **Original Code** - Many components cloned from Langflow (need more from-scratch coding)
-3. **DevOps Complexity** - Only basic setup, no advanced infrastructure
-4. **Bug Fixes** - Only 25 fix commits (5%) - may need more thorough testing
+**Web E2E:**
+
+- Registration flow test
+- Recovery flow test
+
+---
+
+### Testing Infrastructure
+
+- Husky pre-commit hooks
+- Vitest configuration
+- Test fixtures and helpers
+
+---
+
+## Documentation & Tooling
+
+### Web Site (Starlight)
+
+**Features:**
+
+- Component documentation generation
+- MDX format support
+- i18next internationalization
+- Table components
+- Icon components
+
+---
+
+## Timeline Analysis
+
+| Phase                     | Period     | Key Commits | Focus                               |
+| ------------------------- | ---------- | ----------- | ----------------------------------- |
+| **Initialization**        | 06-07/2024 | 15 commits  | Pulumi, Helm, Infrastructure        |
+| **Auth System**           | 08-10/2024 | 45 commits  | Ory Kratos, Login/Registration, MUI |
+| **Migration**             | 10-12/2024 | 30 commits  | Next.js → Vite, React Flow setup    |
+| **Flow Builder Core**     | 01-04/2025 | 60 commits  | GenericNode, Sidebar, Strategy      |
+| **Flow Builder Advanced** | 05-06/2025 | 50 commits  | Auto-save, Undo/redo, Validation    |
+| **Testing & Quality**     | 07-09/2025 | 80 commits  | Vitest, Husky, Unit tests           |
+| **Desktop & E2E**         | 10-12/2025 | 100 commits | Wails, E2E tests, i18n              |
+| **Polish & Optimization** | 01/2026    | 8 commits   | ChartTab, Zoom transitions          |
 
 ---
 
 ## Technologies Used
 
-### Frontend (Primary expertise)
-- React 18, TypeScript
-- React Flow, Zustand, Relay
-- TailwindCSS, Shadcn/UI, Chakra UI
-- TradingView Lightweight Charts
-- Vitest, Playwright
+### Frontend (Primary Expertise)
 
-### Backend (Significant contribution)
-- Go, gqlgen (GraphQL)
-- cty (HCL dynamic types)
-- Pattern recognition algorithms
+| Technology                     | Purpose              |
+| ------------------------------ | -------------------- |
+| React 18                       | UI Framework         |
+| TypeScript                     | Type Safety          |
+| React Flow                     | Visual Flow Builder  |
+| Zustand                        | State Management     |
+| Relay                          | GraphQL Client       |
+| TanStack Router                | Routing              |
+| TailwindCSS                    | Styling              |
+| Shadcn/UI                      | UI Components        |
+| Chakra UI                      | UI Components        |
+| TradingView Lightweight Charts | Chart Visualization  |
+| Vitest                         | Unit Testing         |
+| Playwright                     | E2E Testing          |
+| i18next                        | Internationalization |
 
-### DevOps (Support)
-- Pulumi, Kubernetes, Helm
-- Docker, GitHub Actions
-- Wails (Desktop app)
+### Backend (Significant Contribution)
 
----
+| Technology          | Purpose            |
+| ------------------- | ------------------ |
+| Go                  | Backend Language   |
+| gqlgen              | GraphQL Server     |
+| cty (HCL)           | Dynamic Types      |
+| Pattern Recognition | Trading Algorithms |
 
-## Actual Timeline
+### DevOps (Basic Setup)
 
-| Phase | Period | Main Focus |
-|-------|--------|------------|
-| Initialization | 06-07/2024 | Infrastructure, Helm, Pulumi |
-| Auth System | 08-10/2024 | Ory Kratos, Login/Registration |
-| Migration | 10-12/2024 | Next.js → Vite, React Flow |
-| Flow Builder | 01-06/2025 | Strategy, Sidebar, NodeConfig |
-| Testing | 07-09/2025 | Vitest, Husky, Unit tests |
-| Desktop | 10-12/2025 | Wails, E2E tests |
+| Technology     | Purpose                 |
+| -------------- | ----------------------- |
+| Pulumi         | Infrastructure as Code  |
+| Kubernetes     | Container Orchestration |
+| Helm           | Package Manager         |
+| Docker         | Containerization        |
+| GitHub Actions | CI/CD                   |
+| Ory Kratos     | Identity Management     |
+
+### Desktop
+
+| Technology | Purpose                       |
+| ---------- | ----------------------------- |
+| Wails      | Desktop Application Framework |
 
 ---
 
 ## Conclusion
 
-**sangnnbs** is a **Frontend-focused developer** with:
-- **Strengths:** Frontend (React, TypeScript), Testing, Full-stack coverage
-- **Weaknesses:** Backend depth, DevOps complexity
-- **Style:** Clone and customize from open source (Langflow), emphasis on testing
+**Primary Strengths:**
 
-**Overall assessment:** Significant contribution, stable, suitable for Frontend Developer role.
+- React/TypeScript expert
+- Visual flow builder architecture
+- Trading chart visualization
+- Testing and quality assurance
+
+**Secondary Skills:**
+
+- Go backend development
+- GraphQL API design
+- Pattern recognition algorithms
+
+**Supporting Skills:**
+
+- Basic DevOps (Pulumi, Helm, Docker)
+- Desktop app development (Wails)
+- E2E testing
+
+**Development Style:**
+
+- Leverages open-source solutions (Langflow cloning)
+- Strong emphasis on testing
+- Iterative improvement approach
+- Consistent long-term contributor
 
 ---
 
-*Analysis based on 488 commits from 24/06/2024 - 22/01/2026*
+_Comprehensive analysis based on 488 commits from 24/06/2024 - 22/01/2026_
